@@ -122,14 +122,18 @@ Cria o repositório público, as branches `dev` e `qa`, define `dev` como padrã
 ### Vercel
 
 1. **Add New → Project**, importe este repositório. Production Branch: `main`.
-2. **Settings → Domains**: adicione `projeto-front-dev.vercel.app` (Git Branch `dev`) e `projeto-front-qa.vercel.app` (Git Branch `qa`).
+2. **Settings → Domains**: associe um domínio a cada branch de ambiente (Git Branch `dev` e `qa`).
+
+   URLs em uso hoje: front `https://mapa-uniara.vercel.app` (projeto `mapa-uniara`) e API DEV `https://projeto-backend-sigma.vercel.app`. QA e PRD ainda não foram publicados.
 3. **Settings → Environment Variables**:
 
 | Variável | Production (PRD) | Preview — branch `qa` | Preview — demais branches (DEV) |
 |---|---|---|---|
 | `VITE_APP_ENV` | `PRD` | `QA` | `DEV` |
-| `VITE_API_URL` | URL da API PRD | `https://projeto-api-qa.vercel.app` | `https://projeto-api-dev.vercel.app` |
+| `VITE_API_URL` | URL da API PRD | URL da API QA | `https://projeto-backend-sigma.vercel.app` |
 
 Ao criar uma variável de Preview dá para escolher uma branch específica (`qa`); a que fica sem branch vale para todas as outras. Depois de mudar variáveis, faça um novo deploy.
+
+> Sem `VITE_API_URL` o build aponta para `http://localhost:3000` e o site publicado não carrega as aulas.
 
 > As variáveis `VITE_*` vão para o navegador. **Nunca** coloque senhas ou chaves secretas nelas.
